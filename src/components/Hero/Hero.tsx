@@ -7,8 +7,9 @@ const Hero = () => {
       <div className={styles.background}>
         <Image
           src="/boutique.jpg"
-          alt="Boutique Dress'in"
+          alt="Intérieur de la boutique Dress'in, dépôt-vente de mode femme à Cestas"
           fill
+          sizes="100vw"
           priority
           className={styles.backgroundImage}
         />
@@ -16,10 +17,10 @@ const Hero = () => {
       </div>
 
       <div className={styles.logoWrapper}>
-        <h1 className="sr-only">Dress&apos;in - Boutique de Vêtements Femme & Dépôt-Vente à Cestas</h1>
+        <h1 className="sr-only">Dress&apos;in - Boutique de Vêtements Femme &amp; Dépôt-Vente à Cestas</h1>
         <Image
           src="/logo.png"
-          alt="Logo Dress'in"
+          alt="Logo Dress'in - Comptoir de la Mode Responsable à Cestas"
           width={800}
           height={300}
           priority

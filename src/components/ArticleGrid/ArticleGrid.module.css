@@ -30,6 +30,19 @@
   transition: transform var(--transition-base);
 }
 
+.gridButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.figure {
+  margin: 0;
+}
+
 .gridItem:hover {
   transform: scale(1.02);
   z-index: 1;

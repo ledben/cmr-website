@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import StructuredData from "@/components/StructuredData";
+import { BUSINESS, SITE_URL } from "@/data/business";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,18 +16,65 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-// https://medium.com/@amirjld/10-tiny-next-js-tricks-youll-wish-you-knew-earlier-5b4a671a24d6
+const pageTitle = `${BUSINESS.name} | ${BUSINESS.tagline}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dressin-cestas.com'),
-  title: "Dress'in | Boutique de Vêtements Femme & Dépôt-Vente à Cestas",
-  description: "Découvrez Dress'in, votre boutique de mode femme à Cestas. Vêtements, chaussures et accessoires de marque en seconde main. Dépôt-vente chic pour une garde-robe durable.",
-  keywords: "vêtements femme Cestas, boutique mode femme Gironde, dépôt-vente femme, friperie de luxe, vêtements occasion marque, chaussures femme seconde main, mode éco-responsable",
+  metadataBase: new URL(SITE_URL),
+  title: pageTitle,
+  description: BUSINESS.description,
+  applicationName: BUSINESS.name,
+  authors: [{ name: BUSINESS.alternateName, url: SITE_URL }],
+  creator: BUSINESS.alternateName,
+  publisher: BUSINESS.alternateName,
+  category: "shopping",
   icons: {
     icon: "/icon.svg",
-    apple: "/icon.svg",
+    apple: "/apple-icon.svg",
   },
   alternates: {
-    canonical: '/',
+    canonical: "/",
+    types: {
+      "text/markdown": "/llms-full.txt",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: SITE_URL,
+    siteName: BUSINESS.alternateName,
+    title: pageTitle,
+    description: BUSINESS.description,
+    images: [
+      {
+        url: "/boutique.jpg",
+        width: 4200,
+        height: 2797,
+        alt: `${BUSINESS.alternateName} — Boutique de mode seconde main et dépôt-vente à Cestas`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: BUSINESS.description,
+    images: ["/boutique.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  other: {
+    "geo.region": "FR-33",
+    "geo.placename": BUSINESS.address.addressLocality,
+    "geo.position": `${BUSINESS.geo.latitude};${BUSINESS.geo.longitude}`,
+    ICBM: `${BUSINESS.geo.latitude}, ${BUSINESS.geo.longitude}`,
   },
 };
 
@@ -36,11 +84,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <head>
-        <StructuredData />
-      </head>
+    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
       <body className={inter.className}>
+        <StructuredData />
         {children}
       </body>
     </html>
