@@ -20,6 +20,15 @@ const StructuredData = () => {
       }))
   );
 
+  const imageAttribution = {
+    creator: {
+      '@type': 'Organization',
+      name: BUSINESS.name,
+    },
+    creditText: BUSINESS.name,
+    copyrightNotice: `© ${BUSINESS.name}`,
+  };
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -52,6 +61,7 @@ const StructuredData = () => {
           url: `${SITE_URL}/boutique.jpg`,
           width: 4200,
           height: 2797,
+          ...imageAttribution,
         },
       },
       {
@@ -174,9 +184,7 @@ const StructuredData = () => {
             contentUrl: `${SITE_URL}${item.src}`,
             url: `${SITE_URL}/#compositions`,
             ...(item.timestamp ? { datePublished: item.timestamp } : {}),
-            creator: {
-              '@id': `${SITE_URL}/#store`,
-            },
+            ...imageAttribution,
           },
         })),
       },
